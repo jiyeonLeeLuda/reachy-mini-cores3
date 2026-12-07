@@ -1,0 +1,36 @@
+# reachy-mini-cores3
+
+Reachy Mini 대화 앱(`reachy_mini_conversation_app`)의 **원격 몸체**를 M5Stack CoreS3로 만드는 저장소다.
+CoreS3는 Wi-Fi로 앱의 `/body` WebSocket에 붙어 마이크 소리를 보내고, 앱의 답을 스피커로 재생하고,
+화면에 상태 얼굴을 그린다. 메시지 계약(v1)은 이 저장소가 아니라 앱 저장소의 설계 문서
+`oss_plan/2026-12-05-remote-body-design.md` 2.4~2.9절에 있다.
+
+> Pollen Robotics의 공식 프로젝트가 아니다. "Reachy Mini"는 Pollen Robotics의 제품 이름이다.
+
+## 폴더
+
+| 폴더 | 내용 |
+| :--- | :--- |
+| [`cores3-body/`](cores3-body/README.md) | CoreS3 원격 몸체 펌웨어 (Moddable SDK, JavaScript) |
+| [`m4-beep-record/`](m4-beep-record/README.md) | 스피커를 쓴 뒤에도 마이크가 깨끗하게 녹음되는지 보는 테스트 펌웨어 |
+| [`fake-body-js/`](fake-body-js/README.md) | CoreS3 없이 맥 터미널에서 돌리는 Node.js 가짜 몸체 |
+
+## 토큰 파일
+
+- 토큰은 앱 `.env`의 `REMOTE_BODY_TOKEN`과 같은 값이다. 16진수 32글자.
+- 저장소 맨 위의 `.body-token` 파일에 한 줄로 넣고 권한은 600으로 둔다 (`chmod 600 .body-token`).
+- 이 파일은 `.gitignore`에 들어 있어 커밋되지 않는다. 다른 파일에 토큰을 적지 않는다.
+- 명령에서는 `token="$(cat ~/Documents/study/reachy-mini-cores3/.body-token)"`로 읽는다.
+- Wi-Fi 이름과 비밀번호도 파일에 적지 않고 빌드 명령의 인자로만 넘긴다.
+
+## 빌드와 플래시
+
+[`cores3-body/README.md`](cores3-body/README.md)의 "빌드만"과 "플래시" 절을 따른다.
+
+## 출처와 라이선스
+
+- `cores3-body`의 얼굴 그리기는 [stack-chan](https://github.com/stack-chan/stack-chan)
+  (Copyright 2021 Shinya Ishikawa, Apache License 2.0)의 기본 얼굴을 JavaScript로 옮겨 고친 것이다.
+  자세한 내용은 [`cores3-body/NOTICE`](cores3-body/NOTICE)와
+  [`cores3-body/LICENSES/`](cores3-body/LICENSES/)를 본다.
+- 이 저장소 전체의 라이선스: **라이선스 미정**.

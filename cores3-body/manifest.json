@@ -1,0 +1,56 @@
+{
+	"build": {
+		"NAME": "cores3-body"
+	},
+	"include": [
+		"$(MODDABLE)/examples/manifest_base.json",
+		"$(MODDABLE)/examples/manifest_net.json",
+		"$(MODDABLE)/examples/manifest_commodetto.json",
+		"$(EMBEDDED)/network/ws/client",
+		"$(EMBEDDED)/io/audio/in",
+		"$(MODULES)/files/preference"
+	],
+	"modules": {
+		"*": [
+			"./main",
+			"./connection",
+			"./audio",
+			"./pcmQueue",
+			"./listenSwitch",
+			"./gesture",
+			"./volume",
+			"./statusScreen",
+			"./face",
+			"./faceState"
+		]
+	},
+	"resources": {
+		"*-mask": [
+			"./assets/Korean-32",
+			"./assets/Korean-20"
+		]
+	},
+	"platforms": {
+		"esp32": {
+			"defines": {
+				"audioOut": {
+					"i2s": {
+						"format_i2s": 1
+					}
+				}
+			}
+		},
+		"mac": {
+			"include": [
+				"$(EMBEDDED)/io/audio/out"
+			]
+		}
+	},
+	"config": {
+		"startupSound": false,
+		"sntp": "",
+		"host": "",
+		"port": "7860",
+		"token": ""
+	}
+}

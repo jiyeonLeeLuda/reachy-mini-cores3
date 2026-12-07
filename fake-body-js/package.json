@@ -1,0 +1,15 @@
+{
+  "name": "fake-body",
+  "version": "1.0.0",
+  "description": "Reachy Mini 앱(/body)에 붙는 손으로 돌리는 가짜 몸체 (M3b)",
+  "type": "module",
+  "main": "fake-body.js",
+  "private": true,
+  "scripts": {
+    "start": "node fake-body.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "ws": "^8.23.1"
+  }
+}

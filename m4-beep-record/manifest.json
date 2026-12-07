@@ -1,0 +1,19 @@
+{
+	"build": {
+		"NAME": "m4-beep-record"
+	},
+	"include": [
+		"$(MODDABLE)/examples/manifest_base.json",
+		"$(MODDABLE)/examples/manifest_commodetto.json",
+		"$(EMBEDDED)/io/audio/in"
+	],
+	"modules": {
+		"*": "./main"
+	},
+	"resources": {
+		"*-mask": "$(MODDABLE)/examples/assets/fonts/OpenSans-Regular-16"
+	},
+	"config": {
+		"startupSound": false
+	}
+}

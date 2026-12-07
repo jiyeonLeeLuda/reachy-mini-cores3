@@ -1,0 +1,21 @@
+cores3-body (CoreS3 원격 몸체 펌웨어)
+
+이 펌웨어의 얼굴(표정) 그리기는 stack-chan 프로젝트의 기본 얼굴(SimpleFace)을
+순수 JavaScript로 옮겨 고친 것이다.
+
+  stack-chan
+  https://github.com/stack-chan/stack-chan
+  Copyright 2021 Shinya Ishikawa
+  Licensed under the Apache License, Version 2.0
+  (전문: LICENSES/stack-chan-LICENSE)
+
+가져온 부분 (모두 고쳐서 씀):
+  faceState.js  <- firmware/host/modules/ui/state/face-state.ts
+                   firmware/host/modules/ui/components/face/motions/blink.ts
+                   firmware/host/modules/ui/components/face/motions/saccade.ts
+                   firmware/host/modules/util/stackchan-util.ts (normRand, randomBetween)
+  face.js       <- firmware/host/modules/ui/components/face/behaviors/face.ts (SimpleFace 배치)
+                   firmware/host/modules/ui/components/face/parts/eye.ts
+                   firmware/host/modules/ui/components/face/parts/mouth.ts
+
+stack-chan 저장소 맨 위에는 NOTICE 파일이 없다 (2026-12-07 사본 기준).

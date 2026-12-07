@@ -1,0 +1,26 @@
+# 비밀 값 (앱 .env의 REMOTE_BODY_TOKEN과 같은 값)
+.body-token
+.env
+.env.*
+
+# Node
+**/node_modules/
+npm-debug.log*
+
+# 가짜 몸체가 저장하는 답 소리, 녹음한 소리
+fake-body-js/answers/
+*.wav
+
+# Python
+__pycache__/
+*.pyc
+
+# 빌드·디버그 산출물 (Moddable 빌드는 ~/Projects/moddable/build에 생기지만 혹시 몰라 막는다)
+build/
+*.log
+*.xsa
+*.bin
+*.elf
+
+# macOS
+.DS_Store
