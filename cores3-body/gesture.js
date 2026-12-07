@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /*
  * gesture.js — 터치 시각만 보고 "한 번 / 두 번 두드리기 / 길게 누르기"를 가른다
  *

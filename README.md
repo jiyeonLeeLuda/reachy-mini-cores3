@@ -27,10 +27,11 @@ CoreS3는 Wi-Fi로 앱의 `/body` WebSocket에 붙어 마이크 소리를 보내
 
 [`cores3-body/README.md`](cores3-body/README.md)의 "빌드만"과 "플래시" 절을 따른다.
 
-## 출처와 라이선스
+## 라이선스
 
-- `cores3-body`의 얼굴 그리기는 [stack-chan](https://github.com/stack-chan/stack-chan)
+- 이 저장소는 [Apache License 2.0](LICENSE)으로 배포한다. 출처 표시는 [`NOTICE`](NOTICE)에 있다.
+- `cores3-body/face.js`, `cores3-body/faceState.js`는 [stack-chan](https://github.com/stack-chan/stack-chan)
   (Copyright 2021 Shinya Ishikawa, Apache License 2.0)의 기본 얼굴을 JavaScript로 옮겨 고친 것이다.
-  자세한 내용은 [`cores3-body/NOTICE`](cores3-body/NOTICE)와
-  [`cores3-body/LICENSES/`](cores3-body/LICENSES/)를 본다.
-- 이 저장소 전체의 라이선스: **라이선스 미정**.
+  이 부분도 Apache-2.0이다. 파일별 출처는 [`cores3-body/NOTICE`](cores3-body/NOTICE)를 본다.
+- `cores3-body/assets/`의 한글 비트맵 글꼴(`Korean-20.*`, `Korean-32.*`)은 Noto Sans KR에서 만든 것이라
+  SIL Open Font License 1.1을 따른다. 전문은 [`cores3-body/LICENSES/`](cores3-body/LICENSES/)에 있다.

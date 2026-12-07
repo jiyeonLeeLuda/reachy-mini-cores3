@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /*
  * listenSwitch.js — 화면 터치: 듣기 스위치(두 번 두드리기) + 한 번 두드리기 알림 + 길게 누르기 알림
  *

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """화면용 한글 비트맵 글꼴을 만든다 (BMFont 바이너리 .fnt + .png).
 
 왜 필요한가: Moddable 기본 글꼴(OpenSans)에는 한글이 없다. Moddable의 글꼴 변환 도구(fontbm)는

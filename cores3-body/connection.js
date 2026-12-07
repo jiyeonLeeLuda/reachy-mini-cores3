@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /*
  * connection.js — 맥(앱)과의 WebSocket 연결: 접속, hello, 끊기면 다시 접속
  *

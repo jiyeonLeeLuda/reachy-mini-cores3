@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /*
  * main.js — CoreS3 원격 몸체: 모듈들을 이어 붙이고 화면 상태를 정한다
  *

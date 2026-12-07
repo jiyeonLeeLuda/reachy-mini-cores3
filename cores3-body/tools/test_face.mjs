@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // faceState.js 시험 (맥의 Node로). 상태 → 얼굴·아래 줄·알림 고르기와 깜빡임·시선 계산을 본다.
 //   node tools/test_face.mjs
 // 펌웨어 빌드에는 들어가지 않는다 (manifest.json에 없음).

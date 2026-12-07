@@ -19,3 +19,5 @@ cores3-body (CoreS3 원격 몸체 펌웨어)
                    firmware/host/modules/ui/components/face/parts/mouth.ts
 
 stack-chan 저장소 맨 위에는 NOTICE 파일이 없다 (2026-12-07 사본 기준).
+
+이 저장소 전체의 라이선스와 한글 글꼴(OFL 1.1) 출처는 저장소 맨 위의 NOTICE를 본다.

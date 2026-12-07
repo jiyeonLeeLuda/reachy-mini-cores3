@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /*
  * faceState.js — 지금 상태로 어떤 얼굴과 어떤 아래 줄을 보일지 고르는 계산 (그리기 없음)
  *

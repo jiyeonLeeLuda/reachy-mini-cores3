@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /*
  * audio.js — 마이크와 스피커를 번갈아 쓰는 모듈 (반이중)
  *

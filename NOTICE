@@ -1,0 +1,42 @@
+reachy-mini-cores3
+Copyright 2026 jiyeonLeeLuda
+
+이 저장소는 Apache License, Version 2.0으로 배포한다 (전문: LICENSE).
+이 프로젝트는 Pollen Robotics의 공식 프로젝트가 아니다.
+
+------------------------------------------------------------------------
+1. stack-chan (얼굴 그리기 코드)
+------------------------------------------------------------------------
+
+  stack-chan
+  https://github.com/stack-chan/stack-chan
+  Copyright 2021 Shinya Ishikawa
+  Licensed under the Apache License, Version 2.0
+  (전문: cores3-body/LICENSES/stack-chan-LICENSE)
+
+cores3-body/face.js 와 cores3-body/faceState.js 는 stack-chan의 기본 얼굴
+(SimpleFace) 코드를 JavaScript로 옮겨 고친 것이다 (변경함).
+어느 파일에서 무엇을 가져왔는지는 cores3-body/NOTICE 에 파일별로 적었다.
+
+------------------------------------------------------------------------
+2. Noto Sans KR (한글 비트맵 글꼴)
+------------------------------------------------------------------------
+
+  Noto Sans KR (NotoSansKR-Regular.otf, Version 2.002)
+  © 2014-2020 Adobe (http://www.adobe.com/).
+  Noto is a trademark of Google Inc.
+  Licensed under the SIL Open Font License, Version 1.1
+  (전문: cores3-body/LICENSES/OFL-NotoSansKR.txt)
+
+아래 파일은 cores3-body/tools/make_korean_font.py 가 Noto Sans KR에서
+펌웨어가 쓰는 글자만 골라 비트맵으로 만든 것이다. 이 파일들은 Apache-2.0이
+아니라 SIL Open Font License 1.1을 따른다.
+
+  cores3-body/assets/Korean-20.fnt
+  cores3-body/assets/Korean-20.png
+  cores3-body/assets/Korean-32.fnt
+  cores3-body/assets/Korean-32.png
+
+원본 글꼴 파일은 Moddable SDK 저장소
+(contributed/first-run-moddable-four/fonts/NotoSansKR-Regular.otf)에 있는 것을 썼고,
+이 저장소에는 넣지 않았다.

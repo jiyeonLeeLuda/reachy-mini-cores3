@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /*
  * volume.js — 스피커 소리 크기 (몸체 안에서만 쓰는 설정. 맥과 주고받지 않는다)
  *

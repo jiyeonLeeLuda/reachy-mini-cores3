@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /*
  * statusScreen.js — 화면 나누기, 아래 상태 줄, 얼굴 위에 잠깐 겹치는 알림 (320×240)
  *

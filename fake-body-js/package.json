@@ -8,7 +8,7 @@
   "scripts": {
     "start": "node fake-body.js"
   },
-  "license": "ISC",
+  "license": "Apache-2.0",
   "dependencies": {
     "ws": "^8.23.1"
   }

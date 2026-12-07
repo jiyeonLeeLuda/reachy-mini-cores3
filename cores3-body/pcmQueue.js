@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /*
  * pcmQueue.js — 받은 답 소리(PCM 바이트)를 재생할 때까지 쌓아 두는 줄(큐)
  *

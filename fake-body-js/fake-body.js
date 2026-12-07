@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // 가짜 몸체 (M3b): 진짜 CoreS3 대신 맥미니 앱의 /body WebSocket에 붙어서
 // 원격 몸체 계약 v1(설계 문서 2.4~2.9절)을 그대로 말한다.
 // 목적은 두 가지다. (1) 펌웨어를 쓰기 전에 계약을 손으로 확인한다.

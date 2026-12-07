@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /*
  * M4 beep -> record test (M5Stack CoreS3, Moddable SDK)
  *

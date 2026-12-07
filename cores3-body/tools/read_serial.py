@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """CoreS3 릴리스 빌드의 trace() 출력을 USB 시리얼에서 읽어 줄 단위로 출력한다.
 
 사용법 (pyserial이 있는 파이썬):

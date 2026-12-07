@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // gesture.js 시간 계산 시험 (맥의 Node로, 가짜 시각을 넣어서).
 //   node tools/test_gesture.mjs
 // 펌웨어 빌드에는 들어가지 않는다 (manifest.json에 없음).

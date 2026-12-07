@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /*
  * face.js — 화면에 얼굴(눈 두 개 + 입)을 그리고, 깜빡임·시선·말할 때 입 움직임을 돌린다
  *
