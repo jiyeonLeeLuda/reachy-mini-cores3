@@ -7,6 +7,9 @@ CoreS3는 Wi-Fi로 앱의 `/body` WebSocket에 붙어 마이크 소리를 보내
 
 > Pollen Robotics의 공식 프로젝트가 아니다. "Reachy Mini"는 Pollen Robotics의 제품 이름이다.
 
+> **현재 상태 (2026-12):** 앱 쪽 `/body` 서버와 메시지 계약 설계 문서는 아직 공개되지 않았다(앱 저장소의 로컬 브랜치).
+> 그래서 이 펌웨어만으로는 대화가 되지 않는다. 구조와 측정 결과 소개는 팀 저장소의 `docs/CORES3_REMOTE_BODY.md`를 본다.
+
 ## 폴더
 
 | 폴더 | 내용 |

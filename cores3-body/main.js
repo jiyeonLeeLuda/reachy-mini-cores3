@@ -12,7 +12,7 @@
  *   faceState.js   지금 사실로 얼굴·아래 줄·알림을 고르는 계산 (Node로 시험 가능)
  *
  * 설정(와이파이, 맥 주소, 토큰)은 파일에 적지 않고 빌드할 때 넘긴다 (README 참고).
- *   mcconfig ... ssid=... password=... host=192.168.0.38 port=7860 token=...
+ *   mcconfig ... ssid=... password=... host=<맥 IP> port=7860 token=...
  * 넘긴 값은 "mc/config"로 읽는다. 값은 모두 문자열로 들어온다.
  */
 

@@ -35,7 +35,7 @@ export REMOTE_BODY_TOKEN=<맥미니 앱 .env의 REMOTE_BODY_TOKEN 값>
 ```
 
 - `--token <t>`로 직접 줄 수도 있다. 토큰은 어디에도 출력하지 않는다.
-- `--host`는 앱이 다른 컴퓨터에서 돌면 그 주소 (집에서는 `192.168.0.42`).
+- `--host`는 앱이 다른 컴퓨터에서 돌면 그 주소.
 - `answers/` 폴더는 **실행한 폴더** 아래에 생긴다.
 - WAV 만들기 (16 kHz 모노 16비트):
   - 내 목소리: QuickTime으로 녹음 → `afconvert -f WAVE -d LEI16@16000 -c 1 녹음.m4a 리치미니_날씨.wav`

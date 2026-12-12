@@ -40,7 +40,7 @@ M5Stack CoreS3를 맥(맥북/맥미니)에서 도는 대화 앱의 마이크와 
 | 이름 | 뜻 | 예 |
 | :--- | :--- | :--- |
 | `ssid`, `password` | 와이파이 (Moddable 표준) | |
-| `host` | 맥의 고정 IP (`.local` 이름은 못 쓴다) | 개발: 맥북 `192.168.0.38`, 나중: 맥미니 `192.168.0.42` |
+| `host` | 맥의 고정 IP (`.local` 이름은 못 쓴다) | 맥의 LAN IP (공유기에서 고정 할당 권장) |
 | `port` | 앱 웹 서버 포트 | `7860` (기본값) |
 | `token` | 앱 `.env`의 `REMOTE_BODY_TOKEN`과 같은 값. 파일 `~/Documents/study/reachy-mini-cores3/.body-token`에서 읽는다 | 16진수 32글자 |
 
@@ -61,7 +61,7 @@ M5Stack CoreS3를 맥(맥북/맥미니)에서 도는 대화 앱의 마이크와 
 ```bash
 source ~/Projects/moddable-env.sh
 cd /Users/jiyeonlee/Documents/study/reachy-mini-cores3/cores3-body
-mcconfig -m -p esp32/m5stack_cores3 -t build ssid=dummy password=dummy host=192.168.0.38 port=7860 token=0123456789abcdef0123456789abcdef
+mcconfig -m -p esp32/m5stack_cores3 -t build ssid=dummy password=dummy host=<맥 IP> port=7860 token=0123456789abcdef0123456789abcdef
 ```
 
 `-t build`는 컴파일만 하고 USB 포트를 건드리지 않는다. 디버그 빌드를 확인하려면 `-d`를 더한다.
@@ -76,7 +76,7 @@ m4-beep-record 테스트는 2026-12-05에 통과했다(아래 "알려진 위험"
 ```bash
 source ~/Projects/moddable-env.sh
 cd /Users/jiyeonlee/Documents/study/reachy-mini-cores3/cores3-body
-mcconfig -m -p esp32/m5stack_cores3 ssid="<와이파이 이름>" password="<와이파이 비밀번호>" host=192.168.0.38 port=7860 token="$(cat ~/Documents/study/reachy-mini-cores3/.body-token)"
+mcconfig -m -p esp32/m5stack_cores3 ssid="<와이파이 이름>" password="<와이파이 비밀번호>" host=<맥 IP> port=7860 token="$(cat ~/Documents/study/reachy-mini-cores3/.body-token)"
 ```
 
 - `-d`가 없으면 xsbug가 필요 없고, `trace()`가 USB 시리얼(`/dev/cu.usbmodem101`, 115200)로 나온다.
@@ -88,14 +88,14 @@ mcconfig -m -p esp32/m5stack_cores3 ssid="<와이파이 이름>" password="<와�
   ```
 
   DTR=1, RTS=0으로 열어서 보드를 리셋하지 않고 줄 단위로 출력한다. 플래시하는 동안에는 포트를 쓰므로 끈다.
-- 맥미니로 옮기면 `host=192.168.0.42`.
+- 다른 맥으로 옮기면 `host`만 그 맥의 IP로 바꾼다.
 
 ### (나) 디버그 빌드 (`-d`) — xsbug로 보기
 
 ```bash
 source ~/Projects/moddable-env.sh
 cd /Users/jiyeonlee/Documents/study/reachy-mini-cores3/cores3-body
-mcconfig -d -m -p esp32/m5stack_cores3 ssid="<와이파이 이름>" password="<와이파이 비밀번호>" host=192.168.0.38 port=7860 token="$(cat ~/Documents/study/reachy-mini-cores3/.body-token)"
+mcconfig -d -m -p esp32/m5stack_cores3 ssid="<와이파이 이름>" password="<와이파이 비밀번호>" host=<맥 IP> port=7860 token="$(cat ~/Documents/study/reachy-mini-cores3/.body-token)"
 ```
 
 - 플래시가 끝나면 xsbug가 열리고 `trace` 출력과 오류가 xsbug 콘솔에 나온다. 중단점도 쓸 수 있다.
@@ -236,7 +236,7 @@ Moddable 시작 코드가 앰프(AW88298)를 `globalThis.amp`로 만들고 부�
 (릴리스는 `tools/read_serial.py`, 디버그는 xsbug):
 
 ```
-192.168.0.38:7860  mic 1520  spk 340
+<맥 IP>:7860  mic 1520  spk 340
 ```
 
 `mic N` = 보낸 마이크 프레임 수(640바이트 = 20 ms), `spk N` = 받은 답 소리를 20 ms 조각으로 센 수
