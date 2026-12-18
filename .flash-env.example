@@ -1,0 +1,8 @@
+# 플래시 설정 예시. 복사해서 .flash-env로 만들고 값을 채운다.
+#   cp .flash-env.example .flash-env
+# .flash-env는 .gitignore에 들어 있어 커밋되지 않는다. 실제 비밀번호를 이 예시 파일에 적지 않는다.
+# 토큰은 여기 넣지 않는다. .body-token 파일에서 읽는다(토큰을 두 곳에 두면 바꿀 때 어긋난다).
+WIFI_SSID=
+WIFI_PASSWORD=
+BODY_HOST=192.168.0.1
+BODY_PORT=7860

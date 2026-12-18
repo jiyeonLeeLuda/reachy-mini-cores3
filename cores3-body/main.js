@@ -4,7 +4,8 @@
  *
  *   connection.js  맥(앱)과 WebSocket (hello, 재접속)
  *   audio.js       마이크 ↔ 스피커 전환, 답 재생, 알림음
- *   listenSwitch.js 두 번 두드리기 = 듣기 ON/OFF (저장됨), 한 번 = 다시 연결, 길게 누르기 = 소리 크기
+ *   listenSwitch.js 두 번 두드리기 = 듣기 ON/OFF (저장됨), 한 번 = 다시 연결,
+ *                   세 번 = 번역 모드 켜기/끄기 요청, 길게 누르기 = 소리 크기
  *   gesture.js     두드리기/길게 누르기를 시각만으로 가르는 계산 (Node로 시험 가능)
  *   volume.js      스피커 소리 크기 (저장됨, 몸체 안에서만 쓰는 설정)
  *   statusScreen.js 화면 나누기, 아래 상태 줄, 겹쳐 보이는 알림 (이름이 "screen"이면 Moddable의 내장 screen 모듈과 겹친다)
@@ -22,7 +23,7 @@ import Connection from "connection";
 import BodyAudio, { PLAY_RATE } from "audio";
 import ListenSwitch from "listenSwitch";
 import Volume from "volume";
-import { render, LINE_TOP, showLine, showAlert, showVolume, colors } from "statusScreen";
+import { render, LINE_TOP, showLine, showAlert, showVolume, colors, setDisplayText, scrollDisplayText, showMutedMic } from "statusScreen";
 import Face from "face";
 import { chooseScreen } from "faceState";
 
@@ -41,6 +42,8 @@ const PORT = Number(config.port || 7860);
 const TOKEN = config.token;
 
 const counters = { micSent: 0, micDropped: 0, answerBytes: 0 };
+let turnId = null;
+let seq= -1;
 let appState;		// "awake" | "asleep" | undefined (아직 모름)
 let retryInMs = 0;	// 재접속 대기 중이면 그 간격
 let everLost = false;
@@ -51,17 +54,47 @@ function main() {
 	const face = new Face(render, LINE_TOP);
 	let overlayTimer;	// 알림(소리 크기, 오류)이 얼굴을 덮는 동안만 있음
 	let alertKey = null;	// 지금 이어지는 오류. 바뀔 때만 알림을 띄운다
+	let translationMode = false;	// 앱이 translation_mode로 알려 준 상태
+	let translationModeKnown = false;	// 앱과 상태를 맞춘 뒤에만 꺼진 상태의 늦은 자막을 버린다
+	let lastCaptionText = "";		// 알림이 덮었다 사라진 뒤 자막을 다시 그릴 때 쓴다
 
-	// 얼굴 위에 잠깐 알림을 덮는다. 그동안 얼굴은 그리지 않고, 끝나면 얼굴 전체를 다시 그린다.
+	function clearOverlay() {
+		if (overlayTimer !== undefined)
+			Timer.clear(overlayTimer);
+		overlayTimer = undefined;
+	}
+
+	// 얼굴 위에 잠깐 알림을 덮는다. 그동안 얼굴은 그리지 않고, 끝나면 얼굴이나 자막을 다시 그린다.
 	function showOverlay(draw, ms) {
 		face.pause();
 		draw();
-		if (overlayTimer !== undefined)
-			Timer.clear(overlayTimer);
+		clearOverlay();
 		overlayTimer = Timer.set(() => {
 			overlayTimer = undefined;
-			face.resume();
+			if (translationMode)
+				setDisplayText(lastCaptionText);	// 표정은 계속 숨기고 자막으로 돌아간다
+			else
+				face.resume();
 		}, ms);
+	}
+
+	// 앱이 알려 준 번역 모드 상태를 화면에 반영한다. 켜면 표정을 숨기고, 끄면 되돌린다.
+	function setTranslationMode(enabled) {
+		translationMode = enabled;
+		listen.setDragEnabled(enabled);	// 드래그는 번역 모드 자막 스크롤에만 쓴다
+		translationModeKnown = true;
+		lastCaptionText = "";
+		turnId = null;
+		seq = -1;
+		clearOverlay();
+		showMutedMic(false);
+		if (enabled) {
+			face.pause();
+			lastCaptionText = "번역 모드를 시작합니다";
+			setDisplayText(lastCaptionText);	// 첫 자막이 오면 이 문구를 덮는다
+		}
+		else
+			face.resume();
 	}
 
 	// 몸체가 아는 사실 → 얼굴 모양, 아래 줄, 알림 (고르는 규칙은 faceState.js)
@@ -110,6 +143,15 @@ function main() {
 				refresh();
 			}
 		},
+		onTripleTap() {
+			// 켜짐/꺼짐은 앱이 정한다. 몸체는 요청만 보내고 translation_mode 답을 기다린다.
+			trace("세 번 두드림: 번역 모드 켜기/끄기 요청\n");
+			connection.sendJSON({ type: "translation_toggle", trigger: "triple_tap" });
+		},
+		onDrag(dy) {
+			if (translationMode)
+				scrollDisplayText(dy);	// 긴 자막 위아래로 읽기 (7줄 이하에서는 아무 일도 없다)
+		},
 		onLongPress(zone) {
 			volume.step((zone === "top") ? +1 : -1);
 			showOverlay(() => showVolume(volume.level, volume.levels), VOLUME_SHOW_MS);
@@ -137,6 +179,18 @@ function main() {
 		},
 		onLost(wasReady) {
 			appState = undefined;
+			if (translationMode) {
+				// 다시 붙으면 앱이 지금 상태를 translation_mode로 다시 알려 준다.
+				translationMode = false;
+				listen.setDragEnabled(false);
+				lastCaptionText = "";
+				turnId = null;
+				seq = -1;
+				clearOverlay();
+				showMutedMic(false);
+				face.resume();
+			}
+			translationModeKnown = false;
 			audio.dropAll();					// 남은 답 소리는 버린다 (계약 2.9)
 			updateMic();
 			if (wasReady) {
@@ -177,6 +231,37 @@ function main() {
 				if ((message.value === "awake") && (appState !== "awake") && !audio.answering)
 					audio.playChime("awake");		// "이제 말해도 돼"
 				appState = message.value;
+				break;
+			case "translation_mode":
+				setTranslationMode(message.enabled === true);
+				break;
+			case "translation_wait":
+				if (message.show === true) {
+					if (translationModeKnown && !translationMode)
+						break;	// 끈 뒤 늦게 온 표시가 아이콘을 다시 켜지 않게
+					translationMode = true;	// 상태 메시지를 놓쳐도 번역 화면으로 맞춘다
+					listen.setDragEnabled(true);
+					face.pause();
+					showMutedMic(true);
+				}
+				else
+					showMutedMic(false);
+				break;
+			case "translation_caption":
+				if (translationModeKnown && !translationMode)
+					break;	// 끈 뒤 늦게 온 자막이 표정을 다시 숨기지 않게
+				translationMode = true;	// 상태 메시지를 놓쳐도 자막 화면으로 맞춘다
+				listen.setDragEnabled(true);
+				if(message.turn_id !== turnId){
+					seq = -1;
+					turnId =  message.turn_id;
+				};
+				if(message.seq <= seq)
+					break;
+				seq = message.seq;
+				lastCaptionText = message.text ?? "";
+				face.pause();
+				setDisplayText(lastCaptionText);
 				break;
 			default:
 				trace(`모르는 메시지 무시: ${message?.type}\n`);

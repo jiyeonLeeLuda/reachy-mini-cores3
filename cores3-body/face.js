@@ -147,11 +147,12 @@ export default class Face {
 		this.#stopTimers();
 	}
 
-	// 알림이 끝나면 얼굴 칸 전체를 다시 그리고 움직임을 다시 켠다.
+	// 알림·자막이 끝나면 얼굴 칸 전체를 다시 그리고 움직임을 다시 켠다.
+	// 멈춰 있지 않았어도 다시 그린다: 자막이 얼굴 위에 그려진 뒤 순서가 엇갈려
+	// resume()이 먼저 지나갔으면, 멈춤 상태가 아니라는 이유로 건너뛰면 자막 글자만 남는다.
 	resume() {
-		if (!this.#paused)
-			return;
 		this.#paused = false;
+		this.#stopTimers();	// 이미 돌고 있으면 겹치지 않게 먼저 끈다
 		this.drawAll();
 		this.#startTimers();
 	}

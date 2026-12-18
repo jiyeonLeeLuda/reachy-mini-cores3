@@ -16,7 +16,7 @@ M5Stack CoreS3를 맥(맥북/맥미니)에서 도는 대화 앱의 마이크와 
 | `audio.js` | 마이크 ↔ 스피커 전환(반이중), 답 재생, 알림음(띵·뚜뚜·깨어남) |
 | `pcmQueue.js` | 받은 답 소리를 재생 전까지 쌓는 줄. 1초짜리 블록(24 kHz에서 48000바이트) 여러 개(PSRAM) |
 | `listenSwitch.js` | 화면 터치를 읽어 동작을 알린다 (아래 "화면 터치 동작") |
-| `gesture.js` | 한 번·두 번 두드리기와 길게 누르기를 시각만으로 가르는 계산 (Node로 시험) |
+| `gesture.js` | 한 번·두 번·세 번 두드리기와 길게 누르기를 시각만으로 가르는 계산 (Node로 시험) |
 | `volume.js` | 스피커 소리 크기. 앰프에 바로 적용하고 저장한다(전원을 꺼도 기억) |
 | `statusScreen.js` | 화면 나누기, 아래 상태 줄 한 줄, 얼굴 위에 잠깐 겹치는 알림 판(소리 크기·오류) |
 | `face.js` | 얼굴 그리기와 움직임(깜빡임·시선·말할 때 입). stack-chan 기본 얼굴을 옮김 (아래 "표정") |
@@ -33,6 +33,8 @@ M5Stack CoreS3를 맥(맥북/맥미니)에서 도는 대화 앱의 마이크와 
 ## 설정은 파일에 적지 않는다
 
 와이파이 이름·비밀번호, 맥 주소, 토큰은 이 폴더의 어떤 파일에도 쓰지 않는다.
+플래시할 때 쓰는 값은 저장소 맨 위의 `.flash-env`(`.gitignore` 대상, 예시는 `.flash-env.example`)에 두고,
+토큰만 `.body-token`에서 읽는다(아래 "플래시" 절).
 빌드할 때 `이름=값`으로 넘기면 Moddable이 `mc/config`에 넣어 준다(명령줄 값이 `manifest.json`의
 기본값보다 우선한다). `manifest.json`에는 빈 기본값만 있다. `host`나 `token`이 비어 있으면 화면에
 "설정 없음"이 뜨고 아무 데도 접속하지 않는다.
@@ -71,12 +73,25 @@ mcconfig -m -p esp32/m5stack_cores3 -t build ssid=dummy password=dummy host=<맥
 CoreS3를 USB로 연결하고, 다른 작업이 포트를 쓰지 않는지 확인한 뒤 둘 중 하나로 빌드·플래시한다.
 m4-beep-record 테스트는 2026-12-05에 통과했다(아래 "알려진 위험" 1).
 
+와이파이 이름·비밀번호와 맥 주소·포트는 매번 치지 않고 저장소 맨 위의 `.flash-env` 파일에서 읽는다.
+처음 한 번만 예시를 복사해 값을 채운다(`.flash-env`는 `.gitignore`에 들어 있어 커밋되지 않는다).
+
+```bash
+cd ~/Documents/study/reachy-mini-cores3
+cp .flash-env.example .flash-env
+# .flash-env를 열어 WIFI_SSID, WIFI_PASSWORD, BODY_HOST, BODY_PORT를 채운다
+```
+
+토큰은 `.flash-env`에 넣지 않는다. 토큰은 `.body-token` 한 곳에만 두고 명령에서 읽는다.
+두 파일에 같은 토큰을 적으면 토큰을 바꿀 때 한쪽만 고쳐 어긋날 수 있기 때문이다.
+
 ### (가) 릴리스 빌드 — 기본
 
 ```bash
 source ~/Projects/moddable-env.sh
+source ~/Documents/study/reachy-mini-cores3/.flash-env
 cd /Users/jiyeonlee/Documents/study/reachy-mini-cores3/cores3-body
-mcconfig -m -p esp32/m5stack_cores3 ssid="<와이파이 이름>" password="<와이파이 비밀번호>" host=<맥 IP> port=7860 token="$(cat ~/Documents/study/reachy-mini-cores3/.body-token)"
+mcconfig -m -p esp32/m5stack_cores3 ssid="$WIFI_SSID" password="$WIFI_PASSWORD" host="$BODY_HOST" port="$BODY_PORT" token="$(cat ~/Documents/study/reachy-mini-cores3/.body-token)"
 ```
 
 - `-d`가 없으면 xsbug가 필요 없고, `trace()`가 USB 시리얼(`/dev/cu.usbmodem101`, 115200)로 나온다.
@@ -88,14 +103,15 @@ mcconfig -m -p esp32/m5stack_cores3 ssid="<와이파이 이름>" password="<와�
   ```
 
   DTR=1, RTS=0으로 열어서 보드를 리셋하지 않고 줄 단위로 출력한다. 플래시하는 동안에는 포트를 쓰므로 끈다.
-- 다른 맥으로 옮기면 `host`만 그 맥의 IP로 바꾼다.
+- 다른 맥으로 옮기면 `.flash-env`의 `BODY_HOST`만 그 맥의 IP로 바꾼다.
 
 ### (나) 디버그 빌드 (`-d`) — xsbug로 보기
 
 ```bash
 source ~/Projects/moddable-env.sh
+source ~/Documents/study/reachy-mini-cores3/.flash-env
 cd /Users/jiyeonlee/Documents/study/reachy-mini-cores3/cores3-body
-mcconfig -d -m -p esp32/m5stack_cores3 ssid="<와이파이 이름>" password="<와이파이 비밀번호>" host=<맥 IP> port=7860 token="$(cat ~/Documents/study/reachy-mini-cores3/.body-token)"
+mcconfig -d -m -p esp32/m5stack_cores3 ssid="$WIFI_SSID" password="$WIFI_PASSWORD" host="$BODY_HOST" port="$BODY_PORT" token="$(cat ~/Documents/study/reachy-mini-cores3/.body-token)"
 ```
 
 - 플래시가 끝나면 xsbug가 열리고 `trace` 출력과 오류가 xsbug 콘솔에 나온다. 중단점도 쓸 수 있다.
@@ -106,6 +122,13 @@ mcconfig -d -m -p esp32/m5stack_cores3 ssid="<와이파이 이름>" password="<�
 
 - 포트를 못 찾으면 앞에 `UPLOAD_PORT=/dev/cu.usbmodem101`처럼 붙인다 (`ls /dev/cu.usbmodem*`).
 - 앱은 `--no-robot`과 `REMOTE_BODY_TOKEN`을 주고 실행해야 `/body`가 열린다.
+  토큰은 직접 치지 않고 `.body-token` 파일에서 읽어 준다. 앱 폴더에서 예를 들면:
+
+  ```bash
+  cd ~/Documents/study/reachy_mini_conversation_app
+  REMOTE_BODY_TOKEN="$(cat ~/Documents/study/reachy-mini-cores3/.body-token)" \
+    reachy-mini-conversation-app --no-robot
+  ```
 
 ## 계약 대응표 (설계 2.4~2.9)
 
@@ -156,14 +179,17 @@ mcconfig -d -m -p esp32/m5stack_cores3 ssid="<와이파이 이름>" password="<�
 
 | 동작 | 하는 일 |
 | :--- | :--- |
-| 두 번 두드리기 (닿은 순간끼리 400 ms 안, 둘 다 짧게) | 듣기 ON/OFF. 전원을 꺼도 기억 (`Preference` `body/listen`) |
+| 두 번 두드리기 (뗀 뒤 400 ms 안에 다시 닿기, 둘 다 짧게) | 듣기 ON/OFF. 전원을 꺼도 기억 (`Preference` `body/listen`) |
+| 세 번 두드리기 (뗀 뒤 각 간격 400 ms 안, 모두 짧게) | 번역 모드 켜기/끄기를 앱에 요청 (`translation_toggle`). 앱이 `translation_mode`로 답하면 표정을 숨기거나 되돌린다 |
 | 한 번 두드리기 | "다른 기기가 연결됨"·"토큰/버전 오류"로 멈췄을 때 다시 연결. 그 밖에는 아무 일 없음 |
 | 화면 **위쪽 절반** 길게 누르기 (600 ms 이상) | 소리 한 칸 크게 |
 | 화면 **아래쪽 절반** 길게 누르기 | 소리 한 칸 작게 |
 | 길게 누른 채로 있기 | 400 ms마다 한 칸씩 더 |
+| 번역 모드에서 위아래로 드래그 | 자막이 7줄을 넘으면 전체 줄을 보관하고, 아래로 끌면 앞줄·위로 끌면 뒷줄을 본다 (오른쪽 스크롤 막대). 드래그한 누름은 두드리기·길게 누르기로 세지 않는다 |
 
-- 길게 누른 것은 한 번·두 번 두드리기로 세지 않는다. 짧게 한 번 누른 직후 길게 누르면 앞의 한 번 두드리기도 버린다.
-- 두 번 두드리기는 이제 두 번째 누름을 **뗄 때** 바뀐다(길게 누르기인지 알아야 해서). 예전보다 손을 떼는 만큼(약 0.1초) 늦다.
+- 길게 누른 것은 두드리기로 세지 않는다. 짧게 누른 직후 길게 누르면 앞의 두드리기도 버린다.
+- 두 번 두드리기는 세 번째가 오는지 기다린 뒤, 두 번째를 뗀 순간부터 400 ms가 지나면 바뀐다.
+  세 번과 가르기 위한 지연이라 듣기 ON/OFF가 예전보다 최대 0.4초 늦다.
 - 위·아래는 손가락이 처음 닿은 높이로 정한다(누르는 동안 미끄러져도 방향이 그대로).
 - 소리를 바꾸면 얼굴 위에 "소리 N/9"와 칸 막대가 1.5초 겹쳐 보였다가 얼굴로 돌아온다.
   답을 재생하는 중이 아니면 새 크기로 짧은 "틱"(1 kHz, 40 ms)을 낸다. 답 재생 중에는 그 답 소리로

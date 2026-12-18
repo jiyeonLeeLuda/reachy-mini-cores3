@@ -1,5 +1,6 @@
 # 비밀 값 (앱 .env의 REMOTE_BODY_TOKEN과 같은 값)
 .body-token
+.flash-env
 .env
 .env.*
 

@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw, ImageFont
 FIRMWARE_DIR = Path(__file__).resolve().parent.parent
 ASSETS_DIR = FIRMWARE_DIR / "assets"
 DEFAULT_FONT = Path.home() / "Projects/moddable/contributed/first-run-moddable-four/fonts/NotoSansKR-Regular.otf"
-SIZES = (32, 20)  # 알림 판의 큰 줄, 아래 상태 줄·알림 판의 작은 줄
+SIZES = (20,)  # 번역 자막용 전체 한글. 32px는 기존 부분집합을 유지한다 (덮어쓰지 않음)
 ATLAS_WIDTH = 512
 PADDING = 1
 
@@ -39,7 +39,9 @@ def collect_characters() -> list[str]:
             # ASCII가 아닌 글자는 모두 모은다 (한글 음절 + "연결됨 · 듣는 중"의 가운뎃점, "연결 중…"의 말줄임표)
             hangul.update(ch for ch in literal if ord(ch) > 126)
     ascii_chars = {chr(c) for c in range(32, 127)}
-    return sorted(ascii_chars | hangul, key=ord)
+    # 번역 자막은 어떤 음절이 올지 모르므로 한글 음절 전체(U+AC00~U+D7A3)를 담는다.
+    all_hangul = {chr(c) for c in range(0xAC00, 0xD7A4)}
+    return sorted(ascii_chars | hangul | all_hangul | {"·", "…"}, key=ord)
 
 
 def build(font_path: Path, size: int, chars: list[str]) -> None:

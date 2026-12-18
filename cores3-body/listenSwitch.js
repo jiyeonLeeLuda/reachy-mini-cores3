@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 /*
- * listenSwitch.js — 화면 터치: 듣기 스위치(두 번 두드리기) + 한 번 두드리기 알림 + 길게 누르기 알림
+ * listenSwitch.js — 화면 터치: 듣기 스위치(두 번) + 한 번·세 번 두드리기 알림 + 길게 누르기 알림
  *
  * 설계 2.7:
  * - 두 번 두드리면 듣기 ON/OFF가 바뀐다. OFF면 마이크 소리를 하나도 보내지 않는다.
  * - 전원을 껐다 켜도 기억한다 → Preference(ESP32 NVS)에 저장한다.
  * 한 번 두드리기: 다른 기기에 밀려났거나 토큰이 틀려 멈췄을 때 "다시 연결"에 쓴다.
+ * 세 번 두드리기: 번역 모드 켜기/끄기를 앱에 요청한다 (main.js가 처리).
  * 길게 누르기: 화면 위쪽이면 소리 크게, 아래쪽이면 작게 (main.js가 volume.js로 처리).
+ * 드래그: 번역 모드에서만 켜서(setDragEnabled) 긴 자막을 위아래로 스크롤한다 (main.js가 처리).
  *
  * 어떤 동작인지 가르는 시간 계산은 gesture.js에 있다 (Node로 시험할 수 있게 따로 뺐다).
  * 이 파일은 터치 장치를 읽고, gesture.js가 다음에 봐 달라는 시각에 타이머를 건다.
@@ -29,12 +31,16 @@ export default class ListenSwitch {
 	#timer;
 	#onChange;
 	#onSingleTap;
+	#onTripleTap;
 	#onLongPress;
+	#onDrag;
 
-	constructor({ onChange, onSingleTap, onLongPress }) {
+	constructor({ onChange, onSingleTap, onTripleTap, onLongPress, onDrag }) {
 		this.#onChange = onChange;
 		this.#onSingleTap = onSingleTap;
+		this.#onTripleTap = onTripleTap;
 		this.#onLongPress = onLongPress;
+		this.#onDrag = onDrag;
 		const saved = Preference.get(PREF_DOMAIN, PREF_KEY);
 		this.#on = (saved === undefined) ? DEFAULT_ON : Boolean(saved);
 
@@ -54,6 +60,11 @@ export default class ListenSwitch {
 
 	get on() {
 		return this.#on;
+	}
+
+	// 번역 모드에서만 드래그를 자막 스크롤로 쓴다. 꺼져 있으면 미끄러짐이 탭·길게 누르기를 방해하지 않는다.
+	setDragEnabled(enabled) {
+		this.#gesture?.setDragEnabled(enabled);
 	}
 
 	#onSample() {
@@ -78,8 +89,12 @@ export default class ListenSwitch {
 				this.#toggle();
 			else if (event.type === "single")
 				this.#onSingleTap();
+			else if (event.type === "triple")
+				this.#onTripleTap?.();	// 옛 호출자가 안 넘겨도 깨지지 않게
 			else if (event.type === "hold")
 				this.#onLongPress(event.zone);
+			else if (event.type === "drag")
+				this.#onDrag?.(event.dy);
 		}
 		this.#schedule();
 	}

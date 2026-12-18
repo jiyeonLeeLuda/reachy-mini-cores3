@@ -21,10 +21,22 @@ CoreS3는 Wi-Fi로 앱의 `/body` WebSocket에 붙어 마이크 소리를 보내
 ## 토큰 파일
 
 - 토큰은 앱 `.env`의 `REMOTE_BODY_TOKEN`과 같은 값이다. 16진수 32글자.
+- 처음 만들 때는 저장소 맨 위에서 아래 순서로 한다.
+
+  ```bash
+  cd ~/Documents/study/reachy-mini-cores3
+  openssl rand -hex 16 > .body-token
+  chmod 600 .body-token
+  ```
+
+  그다음 `.body-token`의 값을 앱 `.env`의 `REMOTE_BODY_TOKEN`에도 같은 값으로 넣는다.
+  토큰을 새로 만들면 앱 `.env`도 같이 바꾸고, 펌웨어를 다시 플래시한다.
 - 저장소 맨 위의 `.body-token` 파일에 한 줄로 넣고 권한은 600으로 둔다 (`chmod 600 .body-token`).
 - 이 파일은 `.gitignore`에 들어 있어 커밋되지 않는다. 다른 파일에 토큰을 적지 않는다.
 - 명령에서는 `token="$(cat ~/Documents/study/reachy-mini-cores3/.body-token)"`로 읽는다.
-- Wi-Fi 이름과 비밀번호도 파일에 적지 않고 빌드 명령의 인자로만 넘긴다.
+- Wi-Fi 이름·비밀번호와 맥 주소·포트는 저장소 맨 위의 `.flash-env`에 두고 빌드 명령에서 읽는다.
+  처음에는 `.flash-env.example`을 복사해 채운다. `.flash-env`는 `.gitignore`에 들어 있어 커밋되지 않는다.
+  토큰은 `.flash-env`에 넣지 않고 `.body-token` 한 곳에만 둔다(두 곳에 적으면 바꿀 때 어긋날 수 있다).
 
 ## 빌드와 플래시
 
